@@ -1,103 +1,72 @@
 import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+const products = [
+  { id: 1, name: "Classic Shirt", price: "₨1,999", img: "/p1.jpg" },
+  { id: 2, name: "Denim Jeans", price: "₨2,499", img: "/p2.jpg" },
+  { id: 3, name: "Summer Dress", price: "₨2,199", img: "/p3.webp" },
+];
+
+const HomePage = () => {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="space-y-8">
+      {/* Hero */}
+      <section className="relative rounded-lg overflow-hidden shadow">
+        <div className="relative h-64 md:h-96">
+          <Image
+            src="/images/hero.jpg"
+            alt="Garments hero"
+            fill
+            style={{ objectFit: "cover" }}
+            priority
+          />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <div className="absolute inset-0 bg-black/30 flex items-center">
+          <div className="max-w-4xl mx-auto px-6 text-white">
+            <h1 className="text-3xl md:text-5xl font-extrabold">Quality Garments, Everyday Prices</h1>
+            <p className="mt-2 md:mt-4 text-sm md:text-lg">Discover curated shirts, jeans and dresses — crafted for comfort & style.</p>
+            <div className="mt-4">
+              <Link href="#products" className="inline-block bg-indigo-600 px-4 py-2 rounded text-white hover:bg-indigo-500">
+                Shop Now
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Products */}
+      <section id="products" className="space-y-4">
+        <h2 className="text-2xl font-semibold">Popular Picks</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {products.map((p) => (
+            <article key={p.id} className="bg-white rounded-lg shadow-sm overflow-hidden">
+              <div className="relative h-56">
+                <Image src={p.img} alt={p.name} fill style={{ objectFit: "cover" }} />
+              </div>
+              <div className="p-4">
+                <h3 className="font-medium">{p.name}</h3>
+                <p className="text-sm text-gray-600 mt-1">{p.price}</p>
+                <div className="mt-3 flex items-center justify-between">
+                  <button className="bg-indigo-600 text-white px-3 py-1 rounded text-sm hover:bg-indigo-500">Buy</button>
+                  <button className="text-sm text-indigo-600 hover:underline">Details</button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Small info */}
+      <section className="bg-white rounded-lg p-6 shadow">
+        <h3 className="text-lg font-semibold">Why choose GarmentsHub?</h3>
+        <ul className="mt-3 space-y-2 text-sm text-gray-700">
+          <li>✅ High quality fabrics</li>
+          <li>🚚 Fast local delivery</li>
+          <li>🔄 Easy returns</li>
+        </ul>
+      </section>
     </div>
   );
-}
+};
+
+export default HomePage;
